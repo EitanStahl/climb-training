@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Climb Training</title>
+  <meta name="description" content="Personal 10-week climbing training plan – offline PWA">
+  <meta name="theme-color" content="#0f1216">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Climb">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="view"><main class="content"><p class="muted center">Loading…</p></main></div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/today" data-tab="today"><span class="ti">◉</span>Today</a>
+    <a href="#/plan" data-tab="plan"><span class="ti">▦</span>Plan</a>
+    <a href="#/log" data-tab="log"><span class="ti">☰</span>Log</a>
+    <a href="#/projects" data-tab="projects"><span class="ti">◆</span>Projects</a>
+    <a href="#/progress" data-tab="progress"><span class="ti">↗</span>Progress</a>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

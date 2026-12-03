@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "name": "10-Week Steep Strength Block",
+    "version": 1,
+    "weeks": 10,
+    "description": "3 sessions per week. Maintain finger and pulling strength, build steep-wall skill and body tension, and work Kilter V8 projects at 40°."
+  },
+
+  "athlete": {
+    "bodyweight": 70,
+    "limiter": "Steep-wall skill and body tension: heel hooks, toe hooks, pinches, core.",
+    "setup": "Bouldering gym with a Kilter board (no lead walls), fingerboard and weights at home, outdoor sport climbing about once a month.",
+    "baseline": {
+      "hang": 25,
+      "pullup": 35,
+      "repeaters": 13,
+      "kilterStatic": "V7",
+      "kilterDynamic": "V7",
+      "powerDrill": "Flashed 2× V5 + 1× V6",
+      "maxReach": 5,
+      "v8Sends": 0,
+      "notes": "Kilter V7 static and dynamic in 5–6 attempts."
+    }
+  },
+
+  "goals": [
+    { "horizon": "This 10-week block", "items": ["Do every move of a Kilter V8 at 40°", "Flash V6 reliably", "Solid 7b+ redpoint"] },
+    { "horizon": "12 months", "items": ["Send V8 indoor in a few sessions", "First outdoor V7", "Redpoint 7c (7c+ stretch goal)"] },
+    { "horizon": "Dream (2–3 years)", "items": ["V10 / V8–9 indoor", "8a outdoor"] }
+  ],
+
+  "phases": [
+    { "id": "base",   "name": "Base",            "weeks": [1, 3],   "focus": "Learn the drills, choose your V8 projects, moderate loads." },
+    { "id": "build",  "name": "Build",           "weeks": [4, 6],   "focus": "Heavier hangs, more project attempts, harder steep drills." },
+    { "id": "peak",   "name": "Peak",            "weeks": [7, 9],   "focus": "Send the V8 projects, try 7c outdoors." },
+    { "id": "retest", "name": "Deload + Retest", "weeks": [10, 10], "focus": "Half volume for 3–4 days, then the full test week." }
+  ],
+
+  "schedule": {
+    "default": ["A", "B", "C"],
+    "byWeek": { "10": ["D", "T1", "T2"] }
+  },
+
+  "sessions": {
+    "A": {
+      "name": "Session A",
+      "title": "Strength + limit bouldering",
+      "location": "Gym",
+      "summary": "Keep finger and pulling strength, then spend your freshest energy on V8 projects in your weak style.",
+      "exercises": [
+        {
+          "id": "hang",
+          "name": "Max hangs – 20mm half crimp",
+          "kind": "sets",
+          "sets": 5, "reps": "10 s", "rest": "3 min",
+          "load": { "label": "+12–15 kg", "kg": 13 },
+          "byWeek": [
+            { "weeks": [4, 6], "load": { "label": "+17–20 kg", "kg": 18 } },
+            { "weeks": [7, 9], "load": { "label": "+20–23 kg", "kg": 21 } }
+          ],
+          "timer": { "type": "hang", "work": 10, "rest": 180, "sets": 5 },
+          "how": "Warm up properly first (easy hangs, then ramp up). Half crimp, shoulders engaged, no bouncing. Stop the set if your grip opens.",
+          "why": "Keeps your max finger strength (+25 kg) while most of your energy goes into skill. Loads stay at about 75–90% of max."
+        },
+        {
+          "id": "pullup",
+          "name": "Weighted pull-ups",
+          "kind": "sets",
+          "sets": 3, "reps": "3", "rest": "3 min",
+          "load": { "label": "+22 kg", "kg": 22 },
+          "byWeek": [
+            { "weeks": [4, 6], "load": { "label": "+25 kg", "kg": 25 } },
+            { "weeks": [7, 9], "load": { "label": "+28 kg", "kg": 28 } }
+          ],
+          "timer": { "type": "rest", "presets": [180, 240, 300] },
+          "how": "Start from a dead hang, chin over the bar, controlled on the way down. Every rep should be crisp.",
+          "why": "Pulling strength for steep locks and big moves, at a low volume that won't tire you for climbing."
+        },
+        {
+          "id": "limit",
+          "name": "Limit bouldering – Kilter V8 projects at 40°",
+          "kind": "boulder",
+          "projectType": "kilter",
+          "sets": "~45 min", "reps": "2–3 projects", "rest": "3–5 min between attempts",
+          "timer": { "type": "rest", "presets": [180, 240, 300] },
+          "how": "2–3 Kilter V8s in your weak style (steep, heels, toes, pinches). Same projects every session until you send them. Rest fully so every attempt is high quality.",
+          "why": "Limit attempts on the same problems build the specific strength and skill you need for V8, and they get you to 'every move done'."
+        }
+      ]
+    },
+
+    "B": {
+      "name": "Session B",
+      "title": "Steep skill + core",
+      "location": "Gym",
+      "summary": "Technique on steep terrain with heels, toes and pinches, then body tension.",
+      "exercises": [
+        {
+          "id": "drills",
+          "name": "Technique drills – V4–6 steep",
+          "kind": "check",
+          "sets": "~30 min", "reps": "3× per problem",
+          "how": "Pick V4–6 steep problems with heel hooks, toe hooks and pinches.\n• Climb each problem 3×, quieter and smoother each time.\n• 'Hold the swing': when your feet cut, bring them back on with control.\n• Try different heel placements, high vs low, and pull with the heel instead of resting on it.",
+          "why": "Steep skill is your main limiter. Practising on submaximal problems makes good movement automatic.",
+          "byWeek": [
+            { "weeks": [4, 6], "reps": "3× per problem – choose harder, steeper V5–6" },
+            { "weeks": [7, 9], "reps": "3× per problem – V5–6, focus on your project styles" }
+          ]
+        },
+        {
+          "id": "limitmove",
+          "name": "One limit move",
+          "kind": "check",
+          "sets": "~20 min", "reps": "1 move",
+          "timer": { "type": "rest", "presets": [180, 240, 300] },
+          "how": "Isolate a single hard heel-hook or pinch move (ideally from a project) and work only that move. Rest 2–3 min between goes.",
+          "why": "Lots of high-quality reps on exactly the position you are weak in."
+        },
+        {
+          "id": "frontlever",
+          "name": "Front lever progression",
+          "kind": "sets",
+          "sets": 5, "reps": "8–10 s", "rest": "90 s",
+          "timer": { "type": "hang", "work": 10, "rest": 90, "sets": 5, "label": "HOLD" },
+          "how": "Tuck → advanced tuck. Arms straight, push the bar down, keep your hips level with your shoulders. 4–5 holds.",
+          "why": "Body tension that keeps your feet on steep terrain."
+        },
+        {
+          "id": "legraises",
+          "name": "Hanging leg raises",
+          "kind": "sets",
+          "sets": 3, "reps": "8", "rest": "90 s",
+          "timer": { "type": "rest", "presets": [90, 120, 180] },
+          "how": "Slow and controlled, toes to the bar if you can, no swinging.",
+          "why": "Core strength for toe hooks and for bringing your feet back on after a cut."
+        },
+        {
+          "id": "tension",
+          "name": "Board tension holds",
+          "kind": "sets",
+          "sets": 5, "reps": "5 s per side", "rest": "30 s",
+          "timer": { "type": "hang", "work": 5, "rest": 30, "sets": 10, "label": "HOLD" },
+          "how": "On the board with your feet on, lift one hand and hold 5 s while keeping your feet glued on. 5 holds per side (the timer runs 10 holds).",
+          "why": "Directly trains the tension you need on steep moves."
+        },
+        {
+          "id": "power",
+          "name": "Optional: short power",
+          "kind": "boulder",
+          "optional": true,
+          "sets": "3–4 problems", "reps": "full effort", "rest": "3 min",
+          "timer": { "type": "rest", "presets": [180, 240] },
+          "how": "Only if you feel fresh: 3–4 dynamic V5s at full effort, with full rest between goes.",
+          "why": "Keeps your power up without adding much fatigue."
+        }
+      ]
+    },
+
+    "C": {
+      "name": "Session C",
+      "title": "Performance – gym",
+      "location": "Gym",
+      "variantGroup": "C",
+      "summary": "Project time, then endurance. Use this about 3 weeks out of 4.",
+      "exercises": [
+        {
+          "id": "projects",
+          "name": "Kilter V8 projects",
+          "kind": "boulder",
+          "projectType": "kilter",
+          "sets": "30 min", "reps": "projects", "rest": "3–5 min",
+          "timer": { "type": "rest", "presets": [180, 240, 300] },
+          "how": "Same projects as Session A. Work new sections or go for links.",
+          "why": "More quality time on your projects each week."
+        },
+        {
+          "id": "endurance",
+          "name": "Endurance – 4x4",
+          "kind": "sets",
+          "sets": 4, "reps": "4 problems (V4–5)", "rest": "3–4 min",
+          "timer": { "type": "rest", "presets": [180, 240, 300] },
+          "how": "4 problems back to back = 1 round. 4 rounds, 3–4 min rest between rounds.",
+          "why": "Power endurance for sport routes and long boulders.",
+          "byWeek": [
+            { "weeks": [4, 6], "name": "Endurance – Kilter route laps", "sets": 4, "reps": "25–40 moves on V3–4", "rest": "4–5 min",
+              "how": "Link 25–40 moves on V3–4 Kilter terrain. 3–4 laps, 4–5 min rest. Stay smooth and keep shaking out." },
+            { "weeks": [7, 9], "name": "Endurance – harder laps / 4x4", "sets": 4, "reps": "laps on V4–5 or 4x4 on V5–6", "rest": "4–5 min",
+              "how": "Harder laps on V4–5, or 4x4 on V5–6. Quality movement right to the end." }
+          ]
+        },
+        {
+          "id": "repeaters",
+          "name": "Home alternative: repeaters 7:3",
+          "kind": "sets",
+          "optional": true,
+          "sets": 3, "reps": "6 reps (7 s on / 3 s off)", "rest": "3 min",
+          "load": { "label": "Bodyweight", "kg": 0 },
+          "timer": { "type": "repeater", "on": 7, "off": 3, "reps": 6, "sets": 3, "setRest": 180 },
+          "byWeek": [
+            { "weeks": [3, 4],  "sets": 4, "timer": { "sets": 4 } },
+            { "weeks": [5, 10], "sets": 5, "timer": { "sets": 5 } }
+          ],
+          "how": "20mm edge at bodyweight. Use this instead of the endurance block when you can't get to the gym. 3 sets in weeks 1–2, +1 set every 2 weeks (max 5).",
+          "why": "Finger endurance (baseline: 13 reps to failure)."
+        }
+      ]
+    },
+
+    "CO": {
+      "name": "Session C – Outdoor",
+      "title": "Performance – outdoor day",
+      "location": "Crag",
+      "variantGroup": "C",
+      "summary": "About once a month. Replaces gym Session C.",
+      "exercises": [
+        {
+          "id": "daybefore",
+          "name": "Day before: rest or yoga",
+          "kind": "check",
+          "how": "Arrive fresh. Easy yoga or a full rest day.",
+          "why": "Redpointing needs fresh fingers and skin."
+        },
+        {
+          "id": "warmup",
+          "name": "Warm-up + 2 practice falls",
+          "kind": "check",
+          "sets": "easy routes", "reps": "+ 2 falls",
+          "how": "Several easy routes, then 2 deliberate practice falls so you're ready to commit.",
+          "why": "Fear of falling costs more redpoints than a lack of strength."
+        },
+        {
+          "id": "route",
+          "name": "Project: 7b+/7c",
+          "kind": "boulder",
+          "projectType": "outdoor",
+          "sets": "redpoint", "reps": "1–3 visits", "rest": "20–30 min between goes",
+          "how": "A 7b+/7c that can go in 1–3 visits, ideally steep with heels and pinches. Log each go.",
+          "why": "Turns your steep skill and project fitness into redpoints."
+        },
+        {
+          "id": "debrief",
+          "name": "After: film crux, write beta, plan Kilter rehearsal",
+          "kind": "check",
+          "how": "Film the crux, write the beta in the project notes, and plan how to rehearse the crux on the Kilter.",
+          "why": "Makes your gym sessions specific to the route."
+        }
+      ]
+    },
+
+    "D": {
+      "name": "Deload",
+      "title": "Deload – half volume",
+      "location": "Gym",
+      "summary": "Week 10, days 1–4. Half volume, stay sharp, recover for the tests.",
+      "exercises": [
+        {
+          "id": "hang",
+          "name": "Max hangs – 20mm half crimp (light)",
+          "kind": "sets",
+          "sets": 3, "reps": "10 s", "rest": "3 min",
+          "load": { "label": "+12–15 kg", "kg": 13 },
+          "timer": { "type": "hang", "work": 10, "rest": 180, "sets": 3 },
+          "how": "Half the usual sets at Base-phase load. It should feel easy.",
+          "why": "Keeps the fingers sharp without adding fatigue."
+        },
+        {
+          "id": "pullup",
+          "name": "Weighted pull-ups (light)",
+          "kind": "sets",
+          "sets": 2, "reps": "3", "rest": "3 min",
+          "load": { "label": "+22 kg", "kg": 22 },
+          "timer": { "type": "rest", "presets": [180] },
+          "how": "Crisp and fast, well within your ability.",
+          "why": "Maintenance only."
+        },
+        {
+          "id": "easyclimb",
+          "name": "Easy steep climbing",
+          "kind": "check",
+          "sets": "~30 min", "reps": "V4–5",
+          "how": "Smooth flowing climbing on steep V4–5. Nothing at your limit.",
+          "why": "Keeps your movement feel before the tests."
+        }
+      ]
+    },
+
+    "T1": {
+      "name": "Retest day 1",
+      "title": "Retest – fingers & pulling",
+      "location": "Home / gym",
+      "summary": "Same protocol as the baseline. Warm up thoroughly. Rest 5 min between tests.",
+      "exercises": [
+        { "id": "t_hang",   "name": "Max hang 20mm half crimp, 10 s", "kind": "test", "test": "hang",
+          "how": "Work up in singles to the heaviest clean 10 s hang. Enter the added kg.", "why": "Baseline: +25 kg." },
+        { "id": "t_pullup", "name": "Weighted pull-up 1RM", "kind": "test", "test": "pullup",
+          "how": "Work up in singles. Enter the added kg.", "why": "Baseline: +35 kg." },
+        { "id": "t_rep",    "name": "Repeaters 7:3 on 20mm, bodyweight", "kind": "test", "test": "repeaters",
+          "timer": { "type": "repeater", "on": 7, "off": 3, "reps": 30, "sets": 1, "setRest": 0 },
+          "how": "One set to failure. Count the full 7 s reps.", "why": "Baseline: 13 reps." }
+      ]
+    },
+
+    "T2": {
+      "name": "Retest day 2",
+      "title": "Retest – Kilter",
+      "location": "Gym",
+      "summary": "Kilter at 40°. Warm up well, then go for max quality.",
+      "exercises": [
+        { "id": "t_kstat",  "name": "Kilter 40° max – static",  "kind": "test", "test": "kilterStatic",  "how": "Hardest static problem sent. Note the attempts.", "why": "Baseline: V7 in 5–6 attempts." },
+        { "id": "t_kdyn",   "name": "Kilter 40° max – dynamic", "kind": "test", "test": "kilterDynamic", "how": "Hardest dynamic problem sent. Note the attempts.", "why": "Baseline: V7 in 5–6 attempts." },
+        { "id": "t_power",  "name": "Power drill (flashes)",    "kind": "test", "test": "powerDrill",    "how": "Same format as the baseline: flash attempts on V5–V6.", "why": "Baseline: 2× V5 + 1× V6 flashed." },
+        { "id": "t_reach",  "name": "Kilter max reach",         "kind": "test", "test": "maxReach",      "how": "Same protocol as the baseline. Enter rows.", "why": "Baseline: 5 rows." },
+        { "id": "t_v8",     "name": "Kilter V8 sends at 40°",    "kind": "test", "test": "v8Sends",       "how": "Total count of V8s sent during the block.", "why": "Baseline: 0." }
+      ]
+    }
+  },
+
+  "extras": [
+    { "name": "Yoga", "detail": "1–2× per week on rest days, with extra hip openers (helps high heel hooks and drop-knees)." },
+    { "name": "Kilter V6–7 volume", "detail": "Max once a week, as a warm-up or a short block." },
+    { "name": "Outdoor day", "detail": "About once a month, replaces gym Session C (choose 'Outdoor' when starting C)." }
+  ],
+
+  "tests": [
+    { "id": "hang",          "name": "Max hang 20mm, 10 s",        "unit": "kg added", "type": "number", "bw": true },
+    { "id": "pullup",        "name": "Weighted pull-up 1RM",       "unit": "kg added", "type": "number", "bw": true },
+    { "id": "repeaters",     "name": "Repeaters 7:3, 20mm, BW",    "unit": "reps",     "type": "number" },
+    { "id": "kilterStatic",  "name": "Kilter 40° max – static",    "unit": "grade",    "type": "grade" },
+    { "id": "kilterDynamic", "name": "Kilter 40° max – dynamic",   "unit": "grade",    "type": "grade" },
+    { "id": "powerDrill",    "name": "Power drill",                "unit": "",         "type": "text" },
+    { "id": "maxReach",      "name": "Kilter max reach",           "unit": "rows",     "type": "number" },
+    { "id": "v8Sends",       "name": "Kilter V8 sends at 40°",     "unit": "sends",    "type": "number" }
+  ]
+}

@@ -1,7 +1,7 @@
 // Service worker: precache the whole app, then serve from cache and refresh in
 // the background (stale-while-revalidate). Works fully offline after the first visit.
 // Bump VERSION when you change app code so old caches are cleaned up.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `climb-${VERSION}`;
 const ASSETS = [
   './',

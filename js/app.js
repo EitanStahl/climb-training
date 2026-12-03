@@ -549,21 +549,49 @@ function renderPlanSession(key, weekStr) {
 }
 
 // ============================================================ LOG
-function highlights(rec) {
+const hasVal = v => v !== '' && v != null;
+
+/** One row per thing done: [what, tries, note]. Untouched exercises are left out. */
+function logRows(rec) {
   const sess = P.resolveSession(rec.sessionKey, rec.week);
-  const out = [];
-  if (!sess) return '';
-  for (const ex of sess.exercises) {
+  const rows = [];
+  for (const ex of sess?.exercises || []) {
     const en = rec.entries[ex.id]; if (!en) continue;
-    if (ex.kind === 'sets' && ex.load && en.load !== '' && en.load != null && (en.done || en.sets)) out.push(`${shortName(ex.name)} ${fmtKg(en.load)}`);
-    if (ex.kind === 'boulder' && en.problems?.length) {
-      const sent = en.problems.filter(p => p.sent).length;
-      out.push(`${en.problems.length} problem${en.problems.length > 1 ? 's' : ''}${sent ? `, ${sent} sent` : ''}`);
+    if (ex.kind === 'boulder') {
+      for (const p of en.problems || []) {
+        rows.push({ what: `${p.name || 'Problem'}${p.grade ? ' ' + p.grade : ''}`, sent: p.sent, tries: p.attempts || '–', note: p.notes });
+      }
+      if (en.note || (en.done && !en.problems?.length)) rows.push({ what: shortName(ex.name), tries: en.done ? '✓' : '–', note: en.note });
+    } else if (ex.kind === 'sets') {
+      if (!en.done && !en.note) continue;
+      const load = ex.load && hasVal(en.load) ? ` ${fmtKg(en.load)}` : '';
+      rows.push({ what: shortName(ex.name) + load, tries: hasVal(en.sets) ? `${en.sets}×` : '✓', note: en.note });
+    } else if (ex.kind === 'test') {
+      if (!hasVal(en.value) && !en.note) continue;
+      rows.push({ what: `${shortName(ex.name)}: ${en.value ?? ''}`, tries: '–', note: en.note });
+    } else {
+      if (!en.done && !en.note) continue;
+      rows.push({ what: shortName(ex.name), tries: en.done ? '✓' : '–', note: en.note });
     }
-    if (ex.kind === 'test' && en.value !== '' && en.value != null) out.push(`${shortName(ex.name)}: ${en.value}`);
   }
-  if (rec.rpe) out.push(`RPE ${rec.rpe}`);
-  return out.join(' · ');
+  return rows;
+}
+
+function logTable(rec) {
+  const rows = logRows(rec);
+  const notes = [
+    rec.pain === 'yes' ? `⚠︎ Pain${rec.painNote ? ': ' + rec.painNote : ''}` : '',
+    rec.notes,
+  ].filter(Boolean);
+  return `
+    ${rows.length ? `<table class="table log-table">
+      <thead><tr><th>What</th><th class="tries">Tries</th><th>Notes</th></tr></thead>
+      <tbody>${rows.map(r => `<tr>
+        <td>${esc(r.what)}${r.sent ? ' <span class="ok">✓ sent</span>' : ''}</td>
+        <td class="tries">${esc(r.tries)}</td>
+        <td class="muted">${esc(r.note || '')}</td></tr>`).join('')}</tbody>
+    </table>` : '<p class="muted small">Nothing logged.</p>'}
+    ${notes.length ? `<div class="note-bar">${notes.map(n => `<p class="pre">${esc(n)}</p>`).join('')}</div>` : ''}`;
 }
 
 function renderLog() {
@@ -572,11 +600,14 @@ function renderLog() {
     ${state.draft ? `<a class="card resume" href="#/session/draft"><div><div class="eyebrow">In progress</div><b>${esc(sessionLabel(state.draft.sessionKey))}</b></div><span class="btn primary">Resume ›</span></a>` : ''}
     ${list.length ? list.map(r => {
       const s = P.getSession(r.sessionKey);
-      return `<a class="card log-item" href="#/log/${r.id}">
-        <div class="row between"><b>${esc(fmtDate(r.date))}</b><span class="muted small">Week ${r.week}</span></div>
-        <div class="log-title"><span class="slot-badge">${esc(r.sessionKey)}</span> ${esc(s ? s.title : r.sessionKey)} ${r.pain === 'yes' ? '<span class="tag warn" title="Pain noted">⚠︎ pain</span>' : ''}</div>
-        <div class="muted small">${esc(highlights(r))}</div>
-      </a>`;
+      return `<section class="card log-item">
+        <a class="log-head" href="#/log/${r.id}">
+          <span class="slot-badge">${esc(r.sessionKey)}</span>
+          <span class="grow"><b>${esc(fmtDate(r.date))}</b> <span class="muted small">· ${esc(s ? s.title : r.sessionKey)}</span></span>
+          <span class="chev">›</span>
+        </a>
+        ${logTable(r)}
+      </section>`;
     }).join('') : '<section class="card"><p>No sessions yet. Start one from <a href="#/today">Today</a>.</p></section>'}
   </main>`;
 }
@@ -584,24 +615,13 @@ function renderLog() {
 function renderLogDetail(id) {
   const rec = state.sessions.find(s => s.id === id);
   if (!rec) return go('#/log');
-  const sess = P.resolveSession(rec.sessionKey, rec.week);
-  const rows = (sess?.exercises || []).map(ex => {
-    const en = rec.entries[ex.id] || {};
-    let detail = '';
-    if (ex.kind === 'sets') detail = [ex.load ? fmtKg(en.load) : '', en.sets !== '' && en.sets != null ? `${en.sets} sets` : '', en.reps].filter(Boolean).map(esc).join(' · ');
-    if (ex.kind === 'test') detail = esc(en.value ?? '');
-    if (ex.kind === 'boulder') detail = (en.problems || []).map(p => `<div class="prob-view"><b>${esc(p.name || 'Unnamed')}</b> ${esc(p.grade)} · ${p.attempts} att. ${p.sent ? '· <span class="ok">sent ✓</span>' : ''}${p.movesDone !== '' && p.movesDone != null ? ` · moves ${esc(p.movesDone)}` : ''}${p.notes ? `<div class="muted small">${esc(p.notes)}</div>` : ''}</div>`).join('') || '<span class="muted">–</span>';
-    return `<div class="detail-row ${en.done ? 'done' : ''}"><div class="row between"><b>${en.done ? '✓ ' : ''}${esc(ex.name)}</b></div><div>${detail}</div>${en.note ? `<div class="muted small">${esc(en.note)}</div>` : ''}</div>`;
-  }).join('');
+  const sess = P.getSession(rec.sessionKey);
   view.innerHTML = header(fmtDate(rec.date), { back: '#/log' }) + `<main class="content">
     <section class="card">
-      <div class="row between"><h2>${esc(sess ? `${sess.name} — ${sess.title}` : rec.sessionKey)}</h2>${phaseBadge(rec.week)}</div>
-      <p class="muted">Week ${rec.week}</p>
-      <div class="stats"><div><span>${esc(rec.rpe || '–')}</span><small>RPE</small></div><div><span>${esc(rec.energy || '–')}</span><small>Energy</small></div><div><span>${rec.pain === 'yes' ? '⚠︎' : '–'}</span><small>Pain</small></div></div>
-      ${rec.pain === 'yes' && rec.painNote ? `<p class="warn-text">Pain: ${esc(rec.painNote)}</p>` : ''}
-      ${rec.notes ? `<p class="pre">${esc(rec.notes)}</p>` : ''}
+      <h2>${esc(sess ? `${sess.name} — ${sess.title}` : rec.sessionKey)}</h2>
+      <p class="muted small">Week ${rec.week}${rec.rpe ? ` · RPE ${esc(rec.rpe)}` : ''}${rec.energy ? ` · Energy ${esc(rec.energy)}` : ''}</p>
+      ${logTable(rec)}
     </section>
-    <section class="card">${rows}</section>
     <div class="row gap"><button class="btn block" data-act="edit">Edit</button><button class="btn danger block" data-act="delete">Delete</button></div>
   </main>`;
   view.onclick = async e => {
